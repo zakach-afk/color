@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codxperts Solutions (Private) Limited</title>
+    <style>
+        /* Executive Corporate Theme Variables */
+        :root {
+            --primary: #0a192f;
+            --secondary: #172a45;
+            --accent: #64ffda;
+            --text-main: #ccd6f6;
+            --text-muted: #8892b0;
+            --white: #ffffff;
+            --bg-light: #f4f6f9;
+            --card-shadow: 0 10px 30px -15px rgba(2,12,27,0.2);
+            --transition: all 0.25s cubic-bezier(0.645,0.045,0.355,1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        /* Modern Glassmorphic Navigation */
+        nav {
+            background-color: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Premium Tech Hero Section */
+        .hero {
+            background: radial-gradient(circle at top right, var(--secondary), var(--primary));
+            color: var(--white);
+            padding: 120px 20px 160px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-light);
+            clip-path: polygon(0 100%, 100% 100%, 100% 0);
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(100, 255, 218, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 1200px;
+            margin: -80px auto 80px auto;
+            padding: 0 25px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Twin Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Executive Info Cards */
+        .profile-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(2,12,27,0.15);
+        }
+
+        .card-header {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #edf2f7;
+            position: relative;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        /* Enterprise Structured Data Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table tr {
+            border-bottom: 1px solid #f1f5f9;
+            transition: var(--transition);
+        }
+
+        .data-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover {
+            background-color: #fafbfc;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 18px 0;
+            color: #718096;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .data-table td {
+            text-align: right;
+            padding: 18px 0;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Status & Styling Tags */
+        .badge-status {
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+            padding: 4px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .address-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.5;
+            max-width: 280px;
+            display: inline-block;
+        }
+
+        /* Compliance Framework Panel */
+        .compliance-panel {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 35px;
+            margin-top: 40px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid #2b6cb0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .compliance-icon {
+            background: #ebf8ff;
+            color: #2b6cb0;
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .compliance-panel p {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        /* Footer Infrastructure */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 120px;
+            border-top: 5px solid #2b6cb0;
+        }
+
+        footer .brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 600px;
+            margin: 0 auto 10px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <nav>
+        <div class="logo">CODXPERTS<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#corporate">Verification</a></li>
+            <li><a href="#compliance">Compliance</a></li>
+        </ul>
+    </nav>
+
+    <!-- Professional Hero Area -->
+    <section class="hero" id="overview">
+        <div class="verified-badge">
+            <span>●</span> FBR Verified Organization
+        </div>
+        <h1>CODXPERTS SOLUTIONS (PRIVATE) LIMITED</h1>
+        <p>Architecting next-generation software architectures and enterprise compliance integrations.</p>
+    </section>
+
+    <!-- Core Content Container -->
+    <div class="container" id="corporate">
+        <div class="grid">
+            
+            <!-- Card 1: Statutory Registry -->
+            <div class="profile-card">
+                <div class="card-header">Statutory Registration</div>
+                <table class="data-table">
+                    <tr>
+                        <th>Legal Entity Name</th>
+                        <td>CODXPERTS SOLUTIONS (PRIVATE) LIMITED</td>
+                    </tr>
+                    <tr>
+                        <th>Registration Number</th>
+                        <td>0249150</td>
+                    </tr>
+                    <tr>
+                        <th>Incorporation Number</th>
+                        <td>850407824</td>
+                    </tr>
+                    <tr>
+                        <th>Date of Incorporation</th>
+                        <td>15-January-2024</td>
+                    </tr>
+                    <tr>
+                        <th>Structure Type</th>
+                        <td><span class="badge-status">Company</span></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Card 2: Operational Parameters -->
+            <div class="profile-card">
+                <div class="card-header">Taxation & Operations</div>
+                <table class="data-table">
+                    <tr>
+                        <th>Classification</th>
+                        <td><span class="badge-status" style="background-color: #e6fffa; color: #319795;">Business</span></td>
+                    </tr>
+                    <tr>
+                        <th>Jurisdiction Tax Office</th>
+                        <td>CRO Lahore</td>
+                    </tr>
+                    <tr>
+                        <th>Registered Address</th>
+                        <td>
+                            <span class="address-text">
+                                1935 L Block, Khayaban e Amin Lahore, 54000 Pakistan
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- Compliance Architecture Panel -->
+        <div class="compliance-panel" id="compliance">
+            <div class="compliance-icon">§</div>
+            <div>
+                <p><strong>Regulatory Verification:</strong> This infrastructure records correspond perfectly with the Taxpayer Registration Certificate verified under Section 181C of the Income Tax Ordinance 2001 by the Federal Board of Revenue (FBR), Government of Pakistan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Corporate Footer -->
+    <footer>
+        <div class="brand">CODXPERTS SOLUTIONS (PRIVATE) LIMITED</div>
+        <p>Providing high-tier digital expertise with absolute transparency and legal alignment.</p>
+        <p style="font-size: 0.8rem; margin-top: 20px;">&copy; 2026 Codxperts Solutions. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
